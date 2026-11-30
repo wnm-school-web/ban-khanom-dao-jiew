@@ -325,5 +325,162 @@
         <p>© 2026 บ้านขนมดาวจิ๋ว</p>
     </footer>
 
+<script>
+// ===== จัดการตะกร้าสินค้า =====
+const products = document.querySelectorAll('.product-card');
+const cart = [];
+
+// DOM: สร้างปุ่มเพิ่มลงตะกร้าให้ทุกเมนู
+products.forEach(product => {
+    const name = product.querySelector('h3').textContent;
+    const price = Number(
+        product.querySelector('.price').textContent.match(/\d+/)[0]
+    );
+
+    const button = document.createElement('button');
+    button.textContent = '🛒 เพิ่มลงตะกร้า';
+
+    button.style.cssText = `
+        display:block;
+        width:100%;
+        margin-top:15px;
+        padding:10px;
+        border:0;
+        border-radius:20px;
+        background:#DCCCF5;
+        color:#49365F;
+        font-weight:bold;
+        cursor:pointer;
+    `;
+
+    // EVENT: เมื่อคลิกเพิ่มสินค้าลงตะกร้า
+    button.addEventListener('click', () => {
+        const item = cart.find(p => p.name === name);
+
+        if (item) {
+            item.quantity++;
+        } else {
+            cart.push({
+                name: name,
+                price: price,
+                quantity: 1
+            });
+        }
+
+        // DOM: อัปเดตข้อมูลตะกร้า
+        renderCart();
+    });
+
+    product.appendChild(button);
+});
+
+// DOM: สร้างกล่องตะกร้าสินค้า
+const cartBox = document.createElement('section');
+
+cartBox.style.cssText = `
+    margin-top:35px;
+    padding:25px;
+    background:#E8DDF7;
+    border-radius:18px;
+    color:#49365F;
+`;
+
+cartBox.innerHTML = `
+    <h2>🛒 ตะกร้าของฉัน</h2>
+
+    <div id="cart-items">
+        ยังไม่มีสินค้าในตะกร้า 💜
+    </div>
+
+    <hr style="margin:15px 0;border:1px solid #DCCCF5;">
+
+    <p id="cart-count">จำนวนทั้งหมด: 0 ชิ้น</p>
+    <p id="cart-subtotal">ยอดก่อนลด: 0 บาท</p>
+    <p id="cart-discount">ส่วนลด: 0 บาท</p>
+
+    <h3 id="cart-total" style="margin-top:10px;">
+        ยอดสุทธิ: 0 บาท
+    </h3>
+
+    <button id="clear-cart" style="
+        margin-top:15px;
+        padding:10px 22px;
+        border:0;
+        border-radius:20px;
+        background:#9C315B;
+        color:white;
+        font-weight:bold;
+        cursor:pointer;
+    ">
+        🗑️ ล้างตะกร้า
+    </button>
+`;
+
+document.querySelector('.products').after(cartBox);
+
+// EVENT: เมื่อคลิกปุ่มล้างตะกร้า
+document.getElementById('clear-cart').addEventListener('click', () => {
+    cart.length = 0;
+
+    // DOM: แสดงตะกร้าว่างและรีเซ็ตยอดเงิน
+    renderCart();
+});
+
+// DOM: คำนวณและแสดงผลตะกร้าสินค้า
+function renderCart() {
+    const items = document.getElementById('cart-items');
+
+    items.innerHTML = '';
+
+    let count = 0;
+    let subtotal = 0;
+
+    // คำนวณจำนวนสินค้าและยอดก่อนลด
+    cart.forEach(item => {
+        count += item.quantity;
+        subtotal += item.price * item.quantity;
+
+        const row = document.createElement('p');
+
+        row.style.padding = '5px 0';
+
+        row.textContent =
+            `${item.name} × ${item.quantity} = ${item.price * item.quantity} บาท`;
+
+        items.appendChild(row);
+    });
+
+    // ตรวจสอบโปรโมชันด้วย if
+    let discount = 0;
+
+    if (subtotal >= 100) {
+        discount = 10;
+    }
+
+    // คำนวณยอดสุทธิ
+    const total = subtotal - discount;
+
+    // DOM: แสดงข้อความเมื่อตะกร้าว่าง
+    if (cart.length === 0) {
+        items.textContent = 'ยังไม่มีสินค้าในตะกร้า 💜';
+    }
+
+    // DOM: อัปเดตข้อมูลทั้งหมดบนหน้าจอ
+    document.getElementById('cart-count').textContent =
+        `จำนวนทั้งหมด: ${count} ชิ้น`;
+
+    document.getElementById('cart-subtotal').textContent =
+        `ยอดก่อนลด: ${subtotal} บาท`;
+
+    document.getElementById('cart-discount').textContent =
+        `ส่วนลด: ${discount} บาท`;
+
+    document.getElementById('cart-total').textContent =
+        `ยอดสุทธิ: ${total} บาท`;
+}
+
+// DOM: แสดงข้อมูลเริ่มต้น
+renderCart();
+</script>
 </body>
 </html>
