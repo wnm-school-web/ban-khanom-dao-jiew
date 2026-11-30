@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>บ้านขนมดาวจิ๋ว ✨</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Tahoma, sans-serif;
+            background: #FFF8E6;
+            color: #49365F;
+            line-height: 1.7;
+        }
+
+        header {
+            background: linear-gradient(135deg, #DCCCF5, #F0E6FF);
+            text-align: center;
+            padding: 65px 20px;
+            border-radius: 0 0 35px 35px;
+        }
+
+        header .logo {
+            font-size: 55px;
+            margin-bottom: 10px;
+        }
+
+        header h1 {
+            font-size: 36px;
+            color: #49365F;
+            font-weight: 700;
+        }
+
+        header p {
+            font-size: 16px;
+            color: #57436D;
+            margin-top: 10px;
+        }
+
+        .decoration {
+            font-size: 22px;
+            margin-top: 15px;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .section-title h2 {
+            font-size: 27px;
+            color: #594075;
+        }
+
+        .section-title p {
+            color: #655477;
+            font-size: 14px;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .product-card {
+            background: #FFF8E6;
+            border-radius: 18px;
+            padding: 25px 20px;
+            text-align: center;
+            box-shadow: 0 5px 18px rgba(73, 54, 95, 0.13);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #DCCCF5;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 24px rgba(73, 54, 95, 0.20);
+        }
+
+        .product-emoji {
+            background: #F5EACB;
+            width: 125px;
+            height: 125px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 65px;
+            margin: 0 auto 18px;
+        }
+
+        .product-card h3 {
+            font-size: 19px;
+            color: #49365F;
+            margin-bottom: 8px;
+        }
+
+        .product-card .description {
+            font-size: 13px;
+            color: #655477;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            display: inline-block;
+            background: #F5E3A8;
+            color: #594214;
+            font-size: 20px;
+            font-weight: 600;
+            padding: 6px 25px;
+            border-radius: 30px;
+        }
+
+        .about {
+            background: #E8DDF7;
+            border-radius: 18px;
+            padding: 35px 20px;
+            text-align: center;
+            margin-top: 55px;
+        }
+
+        .about h2 {
+            color: #49365F;
+            font-size: 23px;
+            margin-bottom: 10px;
+        }
+
+        .about p {
+            color: #57436D;
+            font-size: 15px;
+        }
+
+        footer {
+            background: #DCCCF5;
+            text-align: center;
+            padding: 25px 15px;
+            margin-top: 55px;
+            color: #49365F;
+            font-size: 14px;
+        }
+
+        footer .heart {
+            color: #9C315B;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 45px 15px;
+            }
+
+            header h1 {
+                font-size: 28px;
+            }
+
+            .products {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+
+            .product-card {
+                padding: 20px 12px;
+            }
+
+            .product-emoji {
+                width: 100px;
+                height: 100px;
+                font-size: 52px;
+            }
+
+            .product-card h3 {
+                font-size: 16px;
+            }
+
+            .price {
+                font-size: 17px;
+                padding: 5px 18px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .products {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 25px;
+            }
+        }
+    
+.products {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.product-card {
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+@media (min-width: 600px) and (max-width: 899px) {
+    .products { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+
+@media (max-width: 599px) {
+    .products { grid-template-columns: minmax(0, 1fr) !important; }
+}
+</style>
+</head>
+
+<body>
+
+    <!-- ส่วนหัวเว็บไซต์: แสดงชื่อร้านและเวลาเปิด -->
+    <header>
+        <div class="logo">🌟🍪</div>
+        <h1>บ้านขนมดาวจิ๋ว ✨</h1>
+        <p>ขนมแสนอร่อย เครื่องดื่มแสนสดชื่น</p>
+        <p>เติมความสุขเล็ก ๆ ให้ทุกวันของคุณ 💜</p>
+        <p>🕒 เปิดทุกวัน เวลา 15:30–18:30 น.</p>
+        <div class="decoration">
+            ✨ 🍓 🧁 🍮 ✨
+        </div>
+    </header>
+
+    <!-- ส่วนสินค้า: แสดงรายการเมนูและราคา -->
+    <main class="container">
+
+        <div class="section-title">
+            <h2>🍰 เมนูแสนอร่อย 🍰</h2>
+            <p>เลือกความอร่อยที่คุณชื่นชอบได้เลย!</p>
+        </div>
+
+        <div class="products">
+
+            <!-- สินค้า 1 -->
+            <div class="product-card">
+                <div class="product-emoji">🍓🥛</div>
+                <h3>นมสตรอว์เบอร์รี</h3>
+                <p class="description">
+                    นมหอมหวาน ผสมสตรอว์เบอร์รีสดชื่น
+                </p>
+                <div class="price">35 บาท</div>
+            </div>
+
+            <!-- สินค้า 2 -->
+            <div class="product-card">
+                <div class="product-emoji">🍪⭐</div>
+                <h3>คุกกี้ดาว</h3>
+                <p class="description">
+                    คุกกี้กรอบหอม อบใหม่ทุกวัน
+                </p>
+                <div class="price">22 บาท</div>
+            </div>
+
+            <!-- สินค้า 3 -->
+            <div class="product-card">
+                <div class="product-emoji">🍮💛</div>
+                <h3>พุดดิ้งวานิลลา</h3>
+                <p class="description">
+                    เนื้อนุ่มละมุน หอมกลิ่นวานิลลา
+                </p>
+                <div class="price">30 บาท</div>
+            </div>
+
+            <!-- สินค้า 4 -->
+            <div class="product-card">
+                <div class="product-emoji">🍫⭐</div>
+                <h3>บราวนี่ดาว</h3>
+                <p class="description">
+                    บราวนี่ช็อกโกแลตเข้มข้น หอมหวานอร่อย
+                </p>
+                <div class="price">25 บาท</div>
+            </div>
+
+            <!-- สินค้า 5 -->
+            <div class="product-card">
+                <div class="product-emoji">🍋✨</div>
+                <h3>น้ำมะนาวประกายดาว</h3>
+                <p class="description">
+                    น้ำมะนาวสดชื่น เปรี้ยวหวานลงตัว
+                </p>
+                <div class="price">30 บาท</div>
+            </div>
+
+        </div>
+
+        <!-- เกี่ยวกับร้าน -->
+        <section class="about">
+            <h2>💜 ยินดีต้อนรับสู่บ้านขนมดาวจิ๋ว 💜</h2>
+            <p>
+                ร้านขนมเล็ก ๆ ที่ตั้งใจส่งมอบความสุขผ่านขนมและเครื่องดื่ม
+                <br>
+                ทุกชิ้นเต็มไปด้วยความอร่อยและความใส่ใจ
+                <br>
+                ขอบคุณที่แวะมาเยี่ยมชมร้านของเรานะคะ 🌷
+            </p>
+            <div style="font-size: 28px; margin-top: 15px;">
+                🌈 ⭐ 🍓 🧸 ⭐ 🌈
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ส่วนท้ายเว็บไซต์: แสดงชื่อร้านและเวลาเปิด -->
+    <footer>
+        <p>🌟 บ้านขนมดาวจิ๋ว ✨ 🌟</p>
+        <p>🕒 เวลาเปิดร้าน: เปิดทุกวัน 15:30–18:30 น.</p>
+        <p>ขนมอร่อย ๆ ที่ทำให้วันธรรมดาพิเศษขึ้น</p>
+        <p>Made with <span class="heart">♥</span> and sweetness</p>
+        <p>© 2026 บ้านขนมดาวจิ๋ว</p>
+    </footer>
+
+</body>
+</html>
